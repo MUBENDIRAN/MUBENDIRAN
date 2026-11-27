@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/mubendiran-k"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-  <a href="https://mubendiran.tech"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=About.me&logoColor=white"/></a>
+  <a href="https://mubendiran.vercel.app"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=About.me&logoColor=white"/></a>
   <a href="mailto:mubemubendiran@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white"/></a>
   <a href="https://www.youtube.com/@mubendiran"><img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/></a>
 </p>
@@ -101,5 +101,5 @@ I document the projects I build on my channel — architecture walkthroughs, dem
 ## 📬 Let's Connect
 
 📧 [mubemubendiran@gmail.com](mailto:mubemubendiran@gmail.com)  
-🌐 [mubendiran.tech](https://mubendiran.tech)  
+🌐 [mubendiran.vercel.app](https://mubendiran.vercel.app)  
 💼 [linkedin.com/in/mubendiran-k](https://www.linkedin.com/in/mubendiran-k)
