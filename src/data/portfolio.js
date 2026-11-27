@@ -2,7 +2,7 @@ export const projects = [
   {
     id: 1, title: 'CloudShare',
     desc: 'Serverless file-sharing platform with secure uploads and time-limited access links. Built with AWS-managed services for zero-server operations.',
-    img: '/images/cloudshare(thumbnail).png', alt: 'CloudShare',
+    img: '/images/cloudshare-thumbnail.png', alt: 'CloudShare',
     tags: [
       { label: 'AWS S3', color: '#f97316' },
       { label: 'Lambda', color: '#f59e0b' },
@@ -16,7 +16,7 @@ export const projects = [
   {
     id: 2, title: 'Cloud Insight AI',
     desc: 'Containerized cloud monitoring service that analyzes cost & log data, generates structured reports, deployed on AWS ECS via GitHub Actions CI/CD.',
-    img: '/images/ci-ai(thumbnail).png', alt: 'Cloud Insight AI',
+    img: '/images/ci-ai-thumbnail.png', alt: 'Cloud Insight AI',
     tags: [
       { label: 'Python', color: '#facc15' },
       { label: 'Docker', color: '#3b82f6' },
@@ -44,7 +44,7 @@ export const projects = [
   {
     id: 4, title: 'SitePilot',
     desc: 'MCP-powered AI agent for Telegram-based website operations. Controls deployment, file management, and site health via natural language commands.',
-    img: '/images/sitepilot(workflow).png', alt: 'SitePilot',
+    img: '/images/sitepilot-workflow.png', alt: 'SitePilot',
     tags: [
       { label: 'Python', color: '#facc15' },
       { label: 'MCP', color: '#3b82f6' },
@@ -57,7 +57,7 @@ export const projects = [
   {
     id: 5, title: 'JustPost',
     desc: 'Full-stack social media platform with FastAPI backend, JWT authentication, PostgreSQL storage, and media-based user interactions.',
-    img: '/images/justpost(logo).jpeg', alt: 'JustPost',
+    img: '/images/justpost-logo.jpeg', alt: 'JustPost',
     tags: [
       { label: 'FastAPI', color: '#10b981' },
       { label: 'PostgreSQL', color: '#3b82f6' },
@@ -70,7 +70,7 @@ export const projects = [
   {
     id: 6, title: 'ShopSense',
     desc: 'RFID navigation system for the visually impaired — enables product identification with audio feedback. Patent Application: 202441017518.',
-    img: '/images/shopsense(pro).jpg', alt: 'ShopSense',
+    img: '/images/shopsense-pro.jpg', alt: 'ShopSense',
     tags: [
       { label: 'RFID', color: '#3b82f6' },
       { label: 'Arduino', color: '#10b981' },
@@ -97,9 +97,9 @@ export const skills = [
 ]
 
 export const certifications = [
-  { img: '/images/AWS Cloud Practitioner.png', alt: 'AWS Cloud Practitioner Essentials' },
-  { img: '/images/docker udemy.jpg',            alt: 'Docker — Udemy' },
-  { img: '/images/Github Actions.png',          alt: 'GitHub Actions' },
+  { img: '/images/aws-cloud-practitioner.png', alt: 'AWS Cloud Practitioner Essentials' },
+  { img: '/images/docker-udemy.jpg',           alt: 'Docker — Udemy' },
+  { img: '/images/github-actions.png',         alt: 'GitHub Actions' },
 ]
 
 export const awsServices = ['S3','Lambda','DynamoDB','API Gateway','ECS','ECR','IAM','CloudFront','Comprehend']
