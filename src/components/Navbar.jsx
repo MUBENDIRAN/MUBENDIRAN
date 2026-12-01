@@ -50,11 +50,6 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href="https://drive.google.com/file/d/1Ij1WemDWJjPPGv2ZJAoQXLCh0qhbmm5l/view?usp=drivesdk"
-            target="_blank" rel="noreferrer"
-            className="btn-outline text-xs px-4 py-2" style={{ borderRadius: '8px' }}>
-            <i className="fas fa-download mr-1.5"></i>Resume
-          </a>
         </div>
 
         {/* Mobile toggle */}
@@ -74,11 +69,6 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href="https://drive.google.com/file/d/1Ij1WemDWJjPPGv2ZJAoQXLCh0qhbmm5l/view?usp=drivesdk"
-            target="_blank" rel="noreferrer"
-            className="btn-outline text-xs px-4 py-2 text-center mt-2" style={{ borderRadius: '8px' }}>
-            <i className="fas fa-download mr-1.5"></i>Resume
-          </a>
         </div>
       )}
     </nav>
