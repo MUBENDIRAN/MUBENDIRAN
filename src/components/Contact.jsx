@@ -1,98 +1,38 @@
-const socials = [
-  {
-    label: 'LinkedIn',
-    sub: 'Connect professionally',
-    icon: 'fab fa-linkedin',
-    href: 'https://www.linkedin.com/in/mubendiran-k/',
-    color: '#3b82f6',
-  },
-  {
-    label: 'GitHub',
-    sub: 'Browse my code',
-    icon: 'fab fa-github',
-    href: 'https://github.com/MUBENDIRAN',
-    color: '#94a3b8',
-  },
-  {
-    label: 'YouTube',
-    sub: 'Watch project demos',
-    icon: 'fab fa-youtube',
-    href: 'https://www.youtube.com/@MUBENDIRAN',
-    color: '#ef4444',
-  },
+import { InViewGroup, InViewItem, Reveal } from './motion'
+
+const rows = [
+  { label: 'Email', value: 'mubemubendiran@gmail.com', href: 'mailto:mubemubendiran@gmail.com' },
+  { label: 'Location', value: 'Chennai, Tamil Nadu, India' },
+  { label: 'LinkedIn', value: 'mubendiran-k', href: 'https://www.linkedin.com/in/mubendiran-k/' },
+  { label: 'GitHub', value: 'MUBENDIRAN', href: 'https://github.com/MUBENDIRAN' },
+  { label: 'YouTube', value: '@MUBENDIRAN', href: 'https://www.youtube.com/@MUBENDIRAN' },
 ]
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative py-24 md:py-32" style={{ background: 'var(--bg-deep)' }}>
-      <div className="footer-line" style={{ position: 'absolute', top: 0, left: 0, right: 0 }}></div>
-
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="mb-16 reveal">
-          <p className="section-label mb-3">Contact</p>
-          <h2 className="section-title">
-            Let's <span className="grad-text">work together</span>
-          </h2>
-          <p style={{ color: 'var(--text-2)', fontSize: '0.95rem', marginTop: '1rem', maxWidth: 480 }}>
-            Open to backend/AI roles, internships, and interesting collaborations. Drop me a message — I respond fast.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-10 md:gap-16">
-          {/* Left — contact info */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <a href="mailto:mubemubendiran@gmail.com" className="contact-row reveal">
-              <div style={{
-                width: 42, height: 42, borderRadius: 10, flexShrink: 0,
-                background: 'rgba(59,130,246,0.12)', border: '1px solid rgba(59,130,246,0.25)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '1rem', color: '#3b82f6',
-              }}>
-                <i className="fas fa-envelope"></i>
-              </div>
-              <div>
-                <p style={{ fontFamily: "'DM Mono',monospace", fontSize: '0.6rem', color: 'var(--text-3)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Email</p>
-                <p style={{ fontSize: '0.875rem', fontWeight: 500 }}>mubemubendiran@gmail.com</p>
-              </div>
-              <i className="fas fa-arrow-right" style={{ marginLeft: 'auto', color: 'var(--text-3)', fontSize: '0.75rem' }}></i>
-            </a>
-
-            {/* Location */}
-            <div className="contact-row reveal" style={{ transitionDelay: '0.3s', cursor: 'default' }}>
-              <div style={{
-                width: 42, height: 42, borderRadius: 10, flexShrink: 0,
-                background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.25)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '1rem', color: '#f59e0b',
-              }}>
-                <i className="fas fa-map-marker-alt"></i>
-              </div>
-              <div>
-                <p style={{ fontFamily: "'DM Mono',monospace", fontSize: '0.6rem', color: 'var(--text-3)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 2 }}>Location</p>
-                <p style={{ fontSize: '0.875rem', fontWeight: 500 }}>Chennai, Tamil Nadu, India</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Right — social cards */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <p style={{ fontFamily: "'DM Mono',monospace", fontSize: '0.65rem', color: 'var(--text-3)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '0.25rem' }}>Find me online</p>
-            {socials.map((s, i) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer"
-                className="social-card reveal" style={{ transitionDelay: `${i * 0.1}s`, textDecoration: 'none', cursor: 'none', display: 'block' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <i className={s.icon} style={{ fontSize: '1.75rem', color: s.color, width: 36, textAlign: 'center' }}></i>
-                  <div style={{ flex: 1 }}>
-                    <p style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--text-1)', marginBottom: 2 }}>{s.label}</p>
-                    <p style={{ fontSize: '0.75rem', color: 'var(--text-2)' }}>{s.sub}</p>
-                  </div>
-                  <i className="fas fa-arrow-right" style={{ color: 'var(--text-3)', fontSize: '0.75rem' }}></i>
-                </div>
-              </a>
-            ))}
-
-          </div>
-        </div>
+    <section id="contact" className="section alt">
+      <div className="wrap">
+        <Reveal as="h2">Contact</Reveal>
+        <Reveal delay={0.05}>
+          <p className="contact-intro">Open to backend and AI roles, internships, and collaborations.</p>
+        </Reveal>
+        <InViewGroup className="contact-list" stagger={0.06}>
+          {rows.map(row => (
+            <InViewItem
+              key={row.label}
+              as={row.href ? 'a' : 'div'}
+              className="contact-row"
+              {...(row.href ? {
+                href: row.href,
+                target: row.href.startsWith('http') ? '_blank' : undefined,
+                rel: row.href.startsWith('http') ? 'noreferrer' : undefined,
+              } : {})}
+            >
+              <p className="contact-label">{row.label}</p>
+              <p className="contact-value">{row.value}</p>
+            </InViewItem>
+          ))}
+        </InViewGroup>
       </div>
     </section>
   )

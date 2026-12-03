@@ -1,28 +1,30 @@
 import { useState, useEffect } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { EASE } from './motion'
 
 const links = [
-  { href: '#home',           label: '01. Home' },
-  { href: '#about',          label: '02. About' },
-  { href: '#skills',         label: '03. Skills' },
-  { href: '#projects',       label: '04. Projects' },
-  { href: '#certifications', label: '05. Certs' },
-  { href: '#contact',        label: '06. Contact' },
+  { href: '#home', label: 'Home' },
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Work' },
+  { href: '#certifications', label: 'Certificates' },
+  { href: '#contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen]         = useState(false)
-  const [active, setActive]     = useState('#home')
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('#home')
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40)
-      // update active
+      setScrolled(window.scrollY > 8)
       const sections = links.map(l => document.querySelector(l.href)).filter(Boolean)
       const current = sections.findLast(s => s.getBoundingClientRect().top <= 120)
       if (current) setActive('#' + current.id)
     }
-    window.addEventListener('scroll', onScroll)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
@@ -33,44 +35,48 @@ export default function Navbar() {
   }
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-400 ${scrolled ? 'nav-blur' : ''}`}>
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#home" onClick={e => go(e, '#home')}
-          className="font-mono text-sm text-cyan-400 hover:text-white transition-colors"
-          style={{ fontFamily: "'DM Mono', monospace" }}>
-          <span className="text-slate-500">~/</span>mubendiran
-        </a>
-
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-6">
+    <header className={`nav-bar ${scrolled ? 'scrolled' : ''}`}>
+      <div className="nav-inner">
+        <a href="#home" onClick={e => go(e, '#home')} className="logo">Mubendiran</a>
+        <nav className="nav-links">
           {links.map(l => (
-            <a key={l.href} href={l.href} onClick={e => go(e, l.href)}
-              className={`nav-link ${active === l.href ? 'active' : ''}`}>
+            <a key={l.href} href={l.href} onClick={e => go(e, l.href)} className={active === l.href ? 'active' : ''}>
               {l.label}
+              {active === l.href && (
+                <motion.span
+                  layoutId="nav-active"
+                  className="nav-indicator"
+                  transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                />
+              )}
             </a>
           ))}
-        </div>
-
-        {/* Mobile toggle */}
-        <button onClick={() => setOpen(!open)}
-          className="md:hidden text-slate-300 hover:text-white transition-colors focus:outline-none"
-          style={{ cursor: 'none' }}>
-          <i className={`fas ${open ? 'fa-times' : 'fa-bars'} text-lg`}></i>
+        </nav>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <i className={`fas ${open ? 'fa-times' : 'fa-bars'}`}></i>
         </button>
       </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div className="md:hidden mob-menu px-6 pb-6 flex flex-col gap-4">
-          {links.map(l => (
-            <a key={l.href} href={l.href} onClick={e => go(e, l.href)}
-              className={`nav-link py-2 border-b border-white/5 ${active === l.href ? 'active' : ''}`}>
-              {l.label}
-            </a>
-          ))}
-        </div>
-      )}
-    </nav>
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            className="mob-menu"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24, ease: EASE }}
+          >
+            {links.map(l => (
+              <a key={l.href} href={l.href} onClick={e => go(e, l.href)}>{l.label}</a>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
   )
 }
